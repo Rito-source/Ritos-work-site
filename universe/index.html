@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a16">
+  <meta name="description" content="Mimoon，穿越星系，在三维行星间探索活动网页和虚拟装扮。">
+  <title>Mimoon</title>
+  <link rel="stylesheet" href="universe.css?v=extended-zoom">
+  <link rel="preload" as="image" href="assets/spiral-galaxy-512.webp" media="(max-width: 700px)">
+  <link rel="preload" as="image" href="assets/spiral-galaxy-768.webp" media="(min-width: 701px)">
+  <script src="app-shell.js?v=extended-zoom" defer onerror="window.mimoonLoadFailed()"></script>
+</head>
+<body data-station="galaxy">
+  <div id="load-status" class="load-status" role="status">
+    <p id="load-message">正在打开星云…</p>
+    <button type="button" id="load-retry" hidden>重新打开</button>
+  </div>
+  <script>
+    window.mimoonLoadFailed = () => {
+      if (window.mimoonNavigationReady) return;
+      document.querySelector('#load-message').textContent = '星云暂时没有加载完成，请重新打开。';
+      document.querySelector('#load-retry').hidden = false;
+    };
+    document.querySelector('#load-retry').addEventListener('click', () => location.reload());
+    setTimeout(window.mimoonLoadFailed, 12000);
+  </script>
+  <main class="universe" aria-label="Mimoon 星系">
+    <div class="starfield" aria-hidden="true"></div>
+    <canvas class="space-canvas" aria-hidden="true" hidden></canvas>
+
+    <nav class="hud" aria-label="宇宙导航" hidden>
+      <a class="icon-button icon-galaxy" href="#galaxy" aria-label="返回星系"></a>
+      <a class="icon-button icon-orbit" href="#system" aria-label="返回行星全景" hidden></a>
+      <a class="icon-button icon-grid" href="https://rito-source.github.io/Ritos-work-site/" target="_blank" rel="noopener noreferrer" aria-label="打开完整作品集"></a>
+    </nav>
+
+    <section class="galaxy" id="galaxy" aria-labelledby="galaxy-title">
+      <h1 class="sr-only" id="galaxy-title" tabindex="-1">星云全景</h1>
+      <div class="cloud-destinations" aria-label="星云入口"></div>
+    </section>
+
+    <section class="overview" id="system" aria-labelledby="system-title" hidden>
+      <h2 class="sr-only" id="system-title" tabindex="-1">行星全景</h2>
+      <div class="destinations" aria-label="行星入口"></div>
+    </section>
+
+    <section class="station" aria-labelledby="station-title" hidden>
+      <h2 class="sr-only" id="station-title" tabindex="-1"></h2>
+      <canvas class="gallery-canvas" aria-hidden="true" hidden></canvas>
+      <div class="outfit-filters" role="group" aria-label="虚拟装扮分类" hidden></div>
+      <div class="gallery-runway" tabindex="0" role="region" aria-label="拖动全方位旋转，滚轮或双指缩放作品群">
+        <div class="runway-distance"><div class="work-field" aria-label="行星上的作品"></div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <dialog id="work-preview" aria-labelledby="preview-title">
+    <div class="preview-body">
+      <button class="icon-button close" type="button" aria-label="关闭详情"></button>
+      <div id="preview-stage" role="region" aria-label="双指缩放作品，放大后可拖动"></div>
+      <h2 id="preview-title"></h2>
+      <div class="preview-actions">
+        <a id="preview-link" class="icon-button icon-window" target="_blank" rel="noopener noreferrer" aria-label="打开活动网页" hidden></a>
+      </div>
+      <p id="preview-description" hidden></p>
+      <p id="preview-message" class="sr-only" role="status" hidden></p>
+    </div>
+  </dialog>
+</body>
+</html>
